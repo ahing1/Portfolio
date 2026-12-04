@@ -11,6 +11,11 @@ export const ContactSection = () => {
   const sendEmail = async (e) => {
     e.preventDefault();
     if (!formRef.current) return;
+    // honeypot: real users never see the hidden "subject" field
+    if (formRef.current.elements.subject?.value) {
+      setStatus({ sending: false, ok: true, err: null });
+      return;
+    }
     try {
       setStatus({ sending: true, ok: false, err: null });
 

@@ -13,7 +13,7 @@ export const Hero = () => (
         <p className="mt-8 font-mono text-sm text-ink-dim md:text-base">
           <span className="text-accent">&gt;</span>{" "}
           <Typer
-            text="ai & software engineer · agentic systems · open to full-time roles_"
+            text="forward deployed engineer @ physna_"
             storageKey="hero_typed"
           />
         </p>
@@ -48,11 +48,11 @@ export const Hero = () => (
           <dt className="text-ink-dim">name</dt>
           <dd>andrew hing</dd>
           <dt className="text-ink-dim">status</dt>
-          <dd>available · 2026 grad</dd>
+          <dd>fde @ physna</dd>
           <dt className="text-ink-dim">location</dt>
-          <dd>hoboken, nj</dd>
+          <dd>south plainfield, nj</dd>
           <dt className="text-ink-dim">focus</dt>
-          <dd>agents · backend · ml</dd>
+          <dd>applied ai · integrations · customer deployments</dd>
           <dt className="text-ink-dim">signal</dt>
           <dd>
             <kbd className="border border-rule px-1.5 py-0.5 text-xs">⌘K</kbd>{" "}

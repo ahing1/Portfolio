@@ -18,8 +18,8 @@ export const stack = {
     "GitHub Actions",
   ],
   focus: [
-    "AI Agents & Multi-Agent Systems",
-    "Backend Engineering",
-    "Full-Stack Development",
+    "Applied AI",
+    "Integrations",
+    "Customer Deployments",
   ],
 };

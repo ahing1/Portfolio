@@ -1,9 +1,9 @@
-import { sections } from "../data/sections.js";
+import { sections, sectionIds } from "../data/sections.js";
 import { useActiveSection } from "../lib/useActiveSection.js";
 import { cx } from "../lib/cx.js";
 
 export const NavRail = () => {
-  const active = useActiveSection(sections.map((s) => s.id));
+  const active = useActiveSection(sectionIds);
 
   return (
     <nav className="hidden md:flex items-center gap-3 font-mono text-[13px]">

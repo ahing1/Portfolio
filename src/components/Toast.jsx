@@ -5,11 +5,14 @@ export const Toast = () => {
   const [msg, setMsg] = useState(null);
 
   useEffect(() => {
+    let timer;
     registerToastListener((m) => {
+      clearTimeout(timer);
       setMsg(m);
-      setTimeout(() => setMsg(null), 1500);
+      timer = setTimeout(() => setMsg(null), 1500);
     });
     return () => {
+      clearTimeout(timer);
       unregisterToastListener();
     };
   }, []);

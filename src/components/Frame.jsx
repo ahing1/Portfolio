@@ -1,11 +1,11 @@
 import { NavRail } from "./NavRail.jsx";
 import { StatusBar } from "./StatusBar.jsx";
-import { sections } from "../data/sections.js";
+import { sections, sectionIds } from "../data/sections.js";
 import { useActiveSection } from "../lib/useActiveSection.js";
 import { usePalette } from "../lib/usePalette.jsx";
 
 const LeftGutter = () => {
-  const active = useActiveSection(sections.map((s) => s.id));
+  const active = useActiveSection(sectionIds);
   return (
     <aside
       aria-hidden

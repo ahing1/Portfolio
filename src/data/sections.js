@@ -5,3 +5,5 @@ export const sections = [
   { id: "experience", number: "04", label: "log" },
   { id: "contact", number: "05", label: "contact" },
 ];
+
+export const sectionIds = sections.map((s) => s.id);

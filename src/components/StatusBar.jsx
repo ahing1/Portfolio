@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { sections } from "../data/sections.js";
+import { sections, sectionIds } from "../data/sections.js";
 import { useActiveSection } from "../lib/useActiveSection.js";
 import { usePalette } from "../lib/usePalette.jsx";
 
@@ -11,7 +11,7 @@ const fmtTime = () => {
 };
 
 export const StatusBar = () => {
-  const active = useActiveSection(sections.map((s) => s.id));
+  const active = useActiveSection(sectionIds);
   const { openPalette } = usePalette();
   const [time, setTime] = useState(fmtTime);
   const [scrollPct, setScrollPct] = useState(0);

@@ -1,6 +1,14 @@
 export const experience = [
   {
-    period: "2026-07 → present",
+    period: "2026-11 → present",
+    role: "Physna · Forward Deployed Engineer",
+    location: "Columbus, OH (Remote)",
+    type: "employment",
+    description:
+      "Work directly with customers to deploy and integrate Physna's 3D geometric search and AI platform into their engineering workflows, building custom integrations and turning field feedback into product improvements.",
+  },
+  {
+    period: "2026-07 → 2026-10",
     role: "Tata Consultancy Services · AI Engineer",
     location: "Burlington, MA",
     type: "employment",
@@ -8,7 +16,7 @@ export const experience = [
   },
   {
     period: "2025-09 → 2026-05",
-    role: "Stevens Institute · M.S. Student",
+    role: "Stevens Institute of Technology · M.S. Student",
     location: "Hoboken, NJ",
     type: "education",
     description:
@@ -32,7 +40,7 @@ export const experience = [
   },
   {
     period: "2024-09 → 2026-05",
-    role: "Stevens Institute · Course Assistant (CS 546)",
+    role: "Stevens Institute of Technology · Course Assistant (CS 546)",
     location: "Hoboken, NJ",
     type: "employment",
     description:
@@ -40,7 +48,7 @@ export const experience = [
   },
   {
     period: "2021-09 → 2025-05",
-    role: "Stevens Institute · B.S. Student",
+    role: "Stevens Institute of Technology · B.S. Student",
     location: "Hoboken, NJ",
     type: "education",
     description:

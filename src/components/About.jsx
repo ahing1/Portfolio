@@ -13,10 +13,10 @@ export const About = () => {
     </h2>
     <div className="prose-block space-y-6 leading-relaxed">
       <p>
-        I first started in tech when I was kid where I would make and code robots out of legos.
+        I first started in tech when I was a kid where I would make and code robots out of LEGOs.
         This sparked my interest in programming and problem-solving, leading me to pursue a career in software development.
-        I am currently a Masters student at Stevens Institute of Technology, where I am skilled in AI Agents and Full Stack Development.
-        I am looking for full-time opportunities in Software Engineering or Backend Engineering where I can apply my skills and continue to grow as a developer.
+        I earned my B.S. and M.S. in Computer Science from Stevens Institute of Technology, where I focused on AI Agents and Full Stack Development.
+        I am currently a Forward Deployed Engineer at Physna, where I work directly with customers to deploy and integrate AI-powered 3D search into their engineering workflows.
         The technologies I am most experienced with are{" "}
         <InlineCode>Python</InlineCode>, <InlineCode>Java</InlineCode>,
         <InlineCode>JavaScript</InlineCode>,{" "}
