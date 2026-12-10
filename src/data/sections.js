@@ -1,9 +1,8 @@
 export const sections = [
-  { id: "about", number: "01", label: "about" },
-  { id: "projects", number: "02", label: "projects" },
-  { id: "skills", number: "03", label: "stack" },
-  { id: "experience", number: "04", label: "log" },
-  { id: "contact", number: "05", label: "contact" },
+  { id: "projects", number: "01", label: "Work" },
+  { id: "skills", number: "02", label: "Stack" },
+  { id: "experience", number: "03", label: "Experience" },
+  { id: "contact", number: "04", label: "Contact" },
 ];
 
-export const sectionIds = sections.map((s) => s.id);
+export const sectionIds = ["home", ...sections.map((s) => s.id)];

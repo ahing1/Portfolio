@@ -2,6 +2,9 @@ export const experience = [
   {
     period: "2026-11 → present",
     role: "Physna · Forward Deployed Engineer",
+    company: "Physna",
+    title: "Forward Deployed Engineer",
+    art: { kind: "wire", hue: 24 },
     location: "Columbus, OH (Remote)",
     type: "employment",
     description:
@@ -10,6 +13,9 @@ export const experience = [
   {
     period: "2026-07 → 2026-10",
     role: "Tata Consultancy Services · AI Engineer",
+    company: "Tata Consultancy Services",
+    title: "AI Engineer",
+    art: { kind: "grid", hue: 210 },
     location: "Burlington, MA",
     type: "employment",
     description: "",
@@ -17,6 +23,9 @@ export const experience = [
   {
     period: "2025-09 → 2026-05",
     role: "Stevens Institute of Technology · M.S. Student",
+    company: "Stevens",
+    title: "M.S. Student",
+    art: { kind: "rings", hue: 350 },
     location: "Hoboken, NJ",
     type: "education",
     description:
@@ -25,6 +34,9 @@ export const experience = [
   {
     period: "2025-09 → 2025-10",
     role: "Anote AI · Machine Learning Engineer",
+    company: "Anote AI",
+    title: "Machine Learning Engineer",
+    art: { kind: "radar", hue: 160 },
     location: "Las Vegas, NV",
     type: "employment",
     description:
@@ -33,6 +45,9 @@ export const experience = [
   {
     period: "2025-06 → 2025-08",
     role: "Granite Telecommunications · Software Engineering Intern",
+    company: "Granite Telecommunications",
+    title: "Software Engineering Intern",
+    art: { kind: "strata", hue: 28 },
     location: "Quincy, MA",
     type: "employment",
     description:
@@ -41,6 +56,9 @@ export const experience = [
   {
     period: "2024-09 → 2026-05",
     role: "Stevens Institute of Technology · Course Assistant (CS 546)",
+    company: "Stevens",
+    title: "Course Assistant (CS 546)",
+    art: { kind: "dots", hue: 265 },
     location: "Hoboken, NJ",
     type: "employment",
     description:
@@ -49,6 +67,9 @@ export const experience = [
   {
     period: "2021-09 → 2025-05",
     role: "Stevens Institute of Technology · B.S. Student",
+    company: "Stevens",
+    title: "B.S. Student",
+    art: { kind: "arcs", hue: 350 },
     location: "Hoboken, NJ",
     type: "education",
     description:

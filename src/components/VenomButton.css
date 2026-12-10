@@ -1,0 +1,22 @@
+.venom {
+  position: relative; display: inline-grid; place-items: center;
+  padding: 0; border: 0; background: none; cursor: pointer; border-radius: 999px;
+  color: #0B0C0F; font: inherit;
+}
+.venom:disabled { cursor: not-allowed; opacity: .6; }
+.venom-goo { position: absolute; inset: -40px; pointer-events: none; }
+.venom-core {
+  position: absolute; inset: 40px; background: var(--acc); border-radius: 999px;
+  transition: transform .3s var(--ease);
+}
+.venom:hover .venom-core { transform: scale(1.04); }
+.venom-blob {
+  position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px;
+  background: var(--acc); border-radius: 50%;
+  transition: transform .55s cubic-bezier(.3, 1.7, .5, 1);
+}
+.venom-label {
+  position: relative; display: flex; gap: 10px; align-items: center; white-space: nowrap;
+  padding: 16px 30px; font: 500 15px var(--sans);
+}
+.venom-lg .venom-label { padding: 22px 44px; font-size: 18px; }
