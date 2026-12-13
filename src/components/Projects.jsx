@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { projects } from "../data/projects.js";
 import { useCanHover } from "../lib/useMotion.js";
+import { Eyebrow } from "./Eyebrow.jsx";
 import "./Projects.css";
 
 const GAP = 44; // px between exploded plates
@@ -10,22 +11,13 @@ const ExplodedCard = ({ project, index }) => {
   const [open, setOpen] = useState(false);
   const canHover = useCanHover();
   const n = project.layers.length;
-  const toggle = () => setOpen((o) => !o);
+  const legendId = `legend-${index}`;
 
   return (
     <article
       className={`proj ${open ? "open" : ""}`}
-      tabIndex={0}
-      role="button"
-      aria-expanded={open}
-      aria-label={`${project.title}: show architecture`}
       onPointerEnter={(e) => canHover && e.pointerType === "mouse" && setOpen(true)}
       onPointerLeave={(e) => canHover && e.pointerType === "mouse" && setOpen(false)}
-      onClick={() => !canHover && toggle()}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
-        if (e.key === "Escape") setOpen(false);
-      }}
     >
       <div className="stack" aria-hidden="true">
         {project.layers.map(([label, detail], j) => {
@@ -49,12 +41,27 @@ const ExplodedCard = ({ project, index }) => {
       <div className="metric">{project.metric[0]}<small>{project.metric[1]}</small></div>
       <div className="hint" aria-hidden="true">{canHover ? "hover to explode ↗" : "tap to explode ↗"}</div>
 
-      <div className="legend">
+      <div className="legend" id={legendId} aria-hidden={!open}>
         <h4>{project.title}</h4>
         {project.layers.map(([label, detail]) => (
           <div key={label}><span>{label}</span> {detail}</div>
         ))}
       </div>
+
+      {/* Covers the whole card. A real button, so the card's text stays readable to screen readers. */}
+      <button
+        type="button"
+        className="proj-hit"
+        aria-expanded={open}
+        aria-controls={legendId}
+        aria-label={`Show ${project.title} architecture`}
+        onClick={(e) => {
+          // Mouse users on hover devices already opened it by hovering.
+          if (canHover && e.nativeEvent.pointerType === "mouse") return;
+          setOpen((o) => !o);
+        }}
+        onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+      />
     </article>
   );
 };
@@ -62,7 +69,7 @@ const ExplodedCard = ({ project, index }) => {
 export const Projects = () => (
   <section id="projects" className="section">
     <div className="wrap">
-      <div className="eyebrow"><b>01</b> Selected work</div>
+      <Eyebrow id="projects">Selected work</Eyebrow>
       <h2 className="sec-title">Things I've <em>shipped</em></h2>
       <p className="lede">Hover or tap a project to pull it apart into the system underneath.</p>
       <div className="pgrid">

@@ -44,11 +44,11 @@
   font: 11px/1.5 var(--mono); color: var(--bp); white-space: nowrap;
 }
 .hero .callout::before { content: ""; width: 48px; height: 1px; background: var(--bp); }
-.hero .stamp { right: 7vw; top: calc(18% + var(--photo-w) * .94 + 18px); font: italic 400 18px var(--serif); color: #7a7262; }
+.hero .stamp { right: 7vw; top: calc(18% + var(--photo-w) * .94 + 18px); font: italic 400 18px var(--serif); color: var(--paper-dim); }
 
 .hero .lbl { position: absolute; top: 96px; z-index: 4; font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .hero .bp .lbl { left: 6vw; color: var(--bp); }
-.hero .ed .lbl { right: 7vw; color: #7a7262; }
+.hero .ed .lbl { right: 7vw; color: var(--paper-dim); }
 
 .hero .divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--acc); z-index: 5; pointer-events: none; }
 .hero .divider span {
@@ -60,7 +60,7 @@
 .hero-ui { position: absolute; left: 6vw; right: 6vw; bottom: 44px; z-index: 6; display: flex; gap: 12px 18px; align-items: center; flex-wrap: wrap; cursor: auto; }
 .hero-ui .resume {
   font: 13px var(--mono); color: var(--ink); padding: 10px 16px; border-radius: 999px;
-  border: 1px solid var(--line); background: rgba(11, 12, 15, .8); transition: border-color .2s;
+  border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 80%, transparent); transition: border-color .2s;
 }
 .hero-ui .resume:hover { border-color: var(--acc); }
 

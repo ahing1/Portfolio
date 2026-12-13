@@ -31,6 +31,9 @@
 .proj .legend h4 { margin: 0 0 4px; font: 400 26px var(--serif); color: var(--ink); }
 .proj .legend span { color: var(--bp); }
 
+.proj-hit { all: unset; position: absolute; inset: 0; z-index: 2; cursor: pointer; border-radius: 14px; }
+.proj-hit:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+
 .proj.open .meta { opacity: 0; transform: translateY(-20px); }
 .proj.open .metric, .proj.open .hint { opacity: 0; }
 .proj.open .legend { opacity: 1; }

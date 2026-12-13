@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { stack } from "../data/stack.js";
 import { useInView, useReducedMotion } from "../lib/useMotion.js";
+import { Eyebrow } from "./Eyebrow.jsx";
 import "./StackSpiral.css";
 
 const GROUPS = [
@@ -21,7 +22,11 @@ export const StackSpiral = () => {
   // Interleave so the few focus chips are spread around the helix.
   const items = useMemo(() => {
     const flat = GROUPS.flatMap(([key, kind]) => stack[key].map((t) => [t, kind]));
-    return flat.map((_, i) => flat[(i * 7) % flat.length]);
+    // Stepping by a stride that shares no factor with the count visits every chip exactly once.
+    const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+    let stride = 7;
+    while (gcd(stride, flat.length) !== 1) stride++;
+    return flat.map((_, i) => flat[(i * stride) % flat.length]);
   }, []);
 
   const motion = useRef({ t: 0, vel: BASE_VEL });
@@ -38,9 +43,11 @@ export const StackSpiral = () => {
     let dragX = null;
     let hovering = false;
 
+    let drawnT = NaN; // the m.t the chips were last drawn at
     const onResize = () => {
       radius = Math.min(320, window.innerWidth * 0.36);
       backOpacity = window.innerWidth < 820 ? 0.04 : 0.12;
+      drawnT = NaN;
     };
     const onScroll = () => { m.vel += (window.scrollY - lastY) * 0.0009; lastY = window.scrollY; };
     const onDown = (e) => { dragX = e.clientX; wrap.setPointerCapture(e.pointerId); };
@@ -63,6 +70,10 @@ export const StackSpiral = () => {
       m.t += m.vel;
       // Hovering eases the spin to a stop so the chips can be read.
       m.vel += ((hovering && dragX === null ? 0 : BASE_VEL) - m.vel) * 0.05;
+      if (Math.abs(m.vel) < 1e-5) m.vel = 0;
+      // Paused under the mouse: nothing moved, so skip redrawing.
+      if (Math.abs(m.t - drawnT) < 1e-4) { raf = requestAnimationFrame(tick); return; }
+      drawnT = m.t;
       chipRefs.current.forEach((el, i) => {
         if (!el) return;
         const ph = (((i - m.t) % N) + N) % N;
@@ -94,7 +105,7 @@ export const StackSpiral = () => {
   return (
     <section id="skills" className="section stack-section">
       <div className="wrap">
-        <div className="eyebrow"><b>02</b> Stack</div>
+        <Eyebrow id="skills">Stack</Eyebrow>
         <h2 className="sec-title">The <em>toolkit</em></h2>
         <p className="lede">{reduced ? "What I build with." : "Hover to pause it, drag to spin it."}</p>
       </div>

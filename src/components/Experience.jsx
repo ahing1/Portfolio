@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { experience } from "../data/experience.js";
 import { panelArt } from "../lib/panelArt.js";
+import { Eyebrow } from "./Eyebrow.jsx";
 import "./Experience.css";
 
 export const Experience = () => {
@@ -13,7 +14,7 @@ export const Experience = () => {
   return (
     <section id="experience" className="section">
       <div className="wrap">
-        <div className="eyebrow"><b>03</b> Experience</div>
+        <Eyebrow id="experience">Experience</Eyebrow>
         <h2 className="sec-title">Where I've <em>been</em></h2>
         <p className="lede">Pick a chapter.</p>
         <div className={`acc ${ready ? "ready" : ""}`}>

@@ -37,13 +37,30 @@ export const Hero = () => {
       const r = hero.getBoundingClientRect();
       return clamp(((e.clientX - r.left) / r.width) * 100);
     };
+    // The loop only runs while the divider is moving; pointer input restarts it.
+    let raf = 0;
+    const tick = (now) => {
+      raf = 0;
+      if (s.auto) {
+        s.start ??= now;
+        const t = (now - s.start) / SWEEP_MS;
+        if (t >= 1) { s.auto = false; s.pos = s.target = 50; } else s.pos = sweepAt(t);
+      } else {
+        s.pos += (s.target - s.pos) * 0.14;
+        if (Math.abs(s.target - s.pos) < 0.05) s.pos = s.target;
+      }
+      set(s.pos);
+      if (s.auto || s.pos !== s.target) raf = requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!raf && inView && !reduced) raf = requestAnimationFrame(tick); };
+
     let dragging = false;
     const move = (e) => {
       if (e.target.closest?.(".hero-ui")) return;
       if (e.pointerType !== "mouse" && !dragging) return;
       s.auto = false;
       s.target = toPct(e);
-      if (reduced) { s.pos = s.target; set(s.pos); }
+      if (reduced) { s.pos = s.target; set(s.pos); } else kick();
     };
     const down = (e) => {
       if (e.pointerType === "mouse" || e.target.closest?.(".hero-ui")) return;
@@ -54,27 +71,15 @@ export const Hero = () => {
     hero.addEventListener("pointermove", move);
     hero.addEventListener("pointerdown", down);
     window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
 
-    let raf;
-    if (inView && !reduced) {
-      const tick = (now) => {
-        if (s.auto) {
-          s.start ??= now;
-          const t = (now - s.start) / SWEEP_MS;
-          if (t >= 1) { s.auto = false; s.pos = s.target = 50; } else s.pos = sweepAt(t);
-        } else {
-          s.pos += (s.target - s.pos) * 0.14;
-        }
-        set(s.pos);
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    }
+    kick();
     return () => {
       cancelAnimationFrame(raf);
       hero.removeEventListener("pointermove", move);
       hero.removeEventListener("pointerdown", down);
       window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
     };
   }, [inView, reduced]);
 

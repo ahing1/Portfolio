@@ -14,7 +14,7 @@
 }
 .chip[data-k="lang"] { color: var(--bp); border-color: var(--bp-dim); }
 .chip[data-k="fw"] { color: var(--ink); }
-.chip[data-k="focus"] { background: var(--acc); border-color: var(--acc); color: #0B0C0F; font: 400 20px var(--serif); }
+.chip[data-k="focus"] { background: var(--acc); border-color: var(--acc); color: var(--bg); font: 400 20px var(--serif); }
 
 .spiral-legend { position: absolute; right: 24px; bottom: 20px; display: flex; gap: 16px; font: 11px var(--mono); color: var(--dim); }
 .spiral-legend i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; vertical-align: middle; }

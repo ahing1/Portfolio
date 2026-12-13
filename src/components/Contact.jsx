@@ -2,13 +2,23 @@ import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { heroFacts } from "../data/hero.js";
 import { VenomButton } from "./VenomButton.jsx";
+import { Eyebrow } from "./Eyebrow.jsx";
 import "./Contact.css";
 
+// The address is stored reversed and only assembled when someone clicks, so it never
+// appears as plain text or as a mailto: link that scrapers can harvest from the page.
+const EMAIL_REVERSED = "moc.liamg@019gniha";
+const openEmail = (e) => {
+  e.preventDefault();
+  window.location.href = `mailto:${[...EMAIL_REVERSED].reverse().join("")}`;
+};
+
+const NEW_TAB = { target: "_blank", rel: "noreferrer" };
 const LINKS = [
-  ["GitHub", "https://github.com/ahing1"],
-  ["LinkedIn", "https://www.linkedin.com/in/andrew-hing21/"],
-  ["Email", "mailto:ahing910@gmail.com"],
-  ["Resume.pdf", heroFacts.resume],
+  ["GitHub", { href: "https://github.com/ahing1", ...NEW_TAB }],
+  ["LinkedIn", { href: "https://www.linkedin.com/in/andrew-hing21/", ...NEW_TAB }],
+  ["Email", { href: "#contact", onClick: openEmail }],
+  ["Resume.pdf", { href: heroFacts.resume, ...NEW_TAB }],
 ];
 
 export const ContactSection = () => {
@@ -42,7 +52,7 @@ export const ContactSection = () => {
   return (
     <section id="contact" className="section contact">
       <div className="wrap">
-        <div className="eyebrow eyebrow-center"><b>04</b> Contact</div>
+        <Eyebrow id="contact" className="eyebrow-center">Contact</Eyebrow>
         <h2 className="contact-title">Let's build<br />something <em>real.</em></h2>
 
         {status.ok ? (
@@ -63,11 +73,7 @@ export const ContactSection = () => {
         )}
 
         <div className="links">
-          {LINKS.map(([label, href]) => (
-            <a key={label} href={href} {...(href.startsWith("http") || href.endsWith(".pdf") ? { target: "_blank", rel: "noreferrer" } : {})}>
-              {label}
-            </a>
-          ))}
+          {LINKS.map(([label, props]) => <a key={label} {...props}>{label}</a>)}
         </div>
       </div>
     </section>

@@ -6,7 +6,6 @@ export const experience = [
     title: "Forward Deployed Engineer",
     art: { kind: "wire", hue: 24 },
     location: "Columbus, OH (Remote)",
-    type: "employment",
     description:
       "Work directly with customers to deploy and integrate Physna's 3D geometric search and AI platform into their engineering workflows, building custom integrations and turning field feedback into product improvements.",
   },
@@ -17,7 +16,6 @@ export const experience = [
     title: "AI Engineer",
     art: { kind: "grid", hue: 210 },
     location: "Burlington, MA",
-    type: "employment",
     description: "",
   },
   {
@@ -27,7 +25,6 @@ export const experience = [
     title: "M.S. Student",
     art: { kind: "rings", hue: 350 },
     location: "Hoboken, NJ",
-    type: "education",
     description:
       "Studied Computer Science at Stevens Institute of Technology, graduated with my Master's in May 2026",
   },
@@ -38,7 +35,6 @@ export const experience = [
     title: "Machine Learning Engineer",
     art: { kind: "radar", hue: 160 },
     location: "Las Vegas, NV",
-    type: "employment",
     description:
       "Built a backend data fusion and reasoning pipeline in Python for multimodal inputs as part of the U.S. Air Force's DASH 3 program, reducing real-time decision latency from 20 minutes to under 25 seconds.",
   },
@@ -49,7 +45,6 @@ export const experience = [
     title: "Software Engineering Intern",
     art: { kind: "strata", hue: 28 },
     location: "Quincy, MA",
-    type: "employment",
     description:
       "Engineered a production-grade backend automation system with LangGraph and DSPy, cutting telecom ticket intake from 7 hours to under 2 minutes. Designed an event-driven architecture (Kafka, PostgreSQL, Cloud Tasks) and shipped Dockerized microservices to GCP Kubernetes with CI/CD, Prometheus metrics, and OpenLit tracing.",
   },
@@ -60,9 +55,8 @@ export const experience = [
     title: "Course Assistant (CS 546)",
     art: { kind: "dots", hue: 265 },
     location: "Hoboken, NJ",
-    type: "employment",
     description:
-      "Provide technical mentorship in Node.js, Express, REST APIs, and MongoDB to 300+ students in CS 546: Web Programming. Hold weekly office hours to support assignments and final projects.",
+      "Provided technical mentorship in Node.js, Express, REST APIs, and MongoDB to 300+ students in CS 546: Web Programming. Held weekly office hours to support assignments and final projects.",
   },
   {
     period: "2021-09 → 2025-05",
@@ -71,7 +65,6 @@ export const experience = [
     title: "B.S. Student",
     art: { kind: "arcs", hue: 350 },
     location: "Hoboken, NJ",
-    type: "education",
     description:
       "Studied Computer Science at Stevens Institute of Technology, graduated with my Bachelor's in May 2025",
   },

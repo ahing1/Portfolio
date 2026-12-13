@@ -1,17 +1,15 @@
 import { useEffect, useState } from "react";
 
-const getHeaderOffset = () => {
-  const v = getComputedStyle(document.documentElement).getPropertyValue("--header-h");
-  const n = parseInt(v, 10);
-  return Number.isFinite(n) ? n : 56;
-};
+// How far below the top of the window a section must start to count as "current".
+// Roughly the floating nav's height plus its top gap.
+const NAV_OFFSET = 56;
 
 export const useActiveSection = (ids) => {
   const [active, setActive] = useState(ids[0]);
 
   useEffect(() => {
     const getCurrent = () => {
-      const scrollY = window.scrollY + getHeaderOffset() + 1;
+      const scrollY = window.scrollY + NAV_OFFSET + 1;
       let current = ids[0];
       for (const id of ids) {
         const el = document.getElementById(id);

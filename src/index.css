@@ -8,6 +8,7 @@
   --dim: #8C8A84;
   --paper: #EFEADF;
   --paper-ink: #1B1915;
+  --paper-dim: #7A7262;
   --acc: #FF5B1F;
   --bp: #7CC4FF;
   --bp-dim: #2A4A66;
@@ -40,8 +41,8 @@
   --font-serif: "Instrument Serif", Georgia, serif;
 }
 
-html { scroll-behavior: smooth; background: var(--bg); }
-body { margin: 0; min-width: 320px; background: var(--bg); color: var(--ink); overflow-x: hidden; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
 

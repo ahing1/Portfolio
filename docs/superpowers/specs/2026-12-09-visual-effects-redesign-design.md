@@ -2,8 +2,14 @@
 
 **Date:** 2026-12-09
 **Owner:** Andrew Hing
-**Supersedes (visually):** [2026-05-13-portfolio-redesign-design.md](2026-05-13-portfolio-redesign-design.md) — the terminal/workstation look.
+**Supersedes (visually):** the 2026-05-13 terminal/workstation design (removed; see git history).
 **Reference prototype:** [assets/2026-12-09-visual-redesign-prototype.html](assets/2026-12-09-visual-redesign-prototype.html) — open it in a browser. It is the approved look; match it unless this doc says otherwise.
+
+> **Changed after it shipped** (the code is the source of truth where this doc disagrees):
+> - The hero variant toggle and the *problem ↔ shipped* stats were removed. The stats stay in `src/data/hero.js` for later.
+> - Hero callouts are "M.S. & B.S. CS — STEVENS" and "AWS / CLAUDE / SYSTEM DESIGN". The stamp is "FDE @ Physna" (no "since Nov 2026"). The spec line no longer mentions 3D geometric search.
+> - The hero pitch is about implementing software inside customers' systems.
+> - Stack spiral chips are billboarded (always face the viewer), back chips are faded, and hovering pauses the spin.
 
 ---
 
