@@ -2,7 +2,7 @@ export const projects = [
   {
     title: "ComplianceAI",
     description:
-      "Agentic financial compliance engine — analyzes SEC filings through a multi-step pipeline with RAG retrieval, LLM risk extraction and a self-verification loop.",
+      "Agentic financial compliance engine that analyzes SEC filings through a multi-step pipeline with RAG retrieval, LLM risk extraction and a self-verification loop.",
     metric: ["<60s", "from hours of manual review"],
     layers: [["UI", "Next.js · SSE streaming"], ["API", "FastAPI · JWT auth"], ["AGENT", "LangGraph · self-verify loop"], ["QUEUE", "Redis pub/sub · Celery"], ["DATA", "PostgreSQL · pgvector"], ["INFRA", "Docker · AWS · GH Actions"]],
     longDescription:
@@ -22,7 +22,7 @@ export const projects = [
   {
     title: "Prospra",
     description:
-      "My first SaaS attempt — an AI-guided platform for people trying to break into tech.",
+      "My first SaaS attempt: an AI-guided platform for people trying to break into tech.",
     metric: ["SaaS", "auth + billing, end to end"],
     layers: [["UI", "Next.js · Clerk"], ["API", "FastAPI · ChatGPT API"], ["BILLING", "Stripe"], ["DATA", "PostgreSQL"], ["INFRA", "Docker · AWS EC2"]],
     longDescription:

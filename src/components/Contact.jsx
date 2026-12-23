@@ -56,7 +56,7 @@ export const ContactSection = () => {
         <h2 className="contact-title">Let's build<br />something <em>real.</em></h2>
 
         {status.ok ? (
-          <p className="contact-ok" role="status">Sent — I'll get back to you soon.</p>
+          <p className="contact-ok" role="status">Sent! I'll get back to you soon.</p>
         ) : (
           <form ref={formRef} onSubmit={sendEmail} className="contact-form">
             <div className="row">

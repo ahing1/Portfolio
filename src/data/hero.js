@@ -2,14 +2,7 @@
 export const heroFacts = {
   name: ["Andrew", "Hing"],
   pitch:
-    "I implement software inside customers' systems — integrating it with the tools and workflows they already run, and making it work in production.",
-  spec: [
-    ["ROLE", "forward_deployed_engineer"],
-    ["ORG", "physna"],
-    ["FOCUS", "applied_ai · integrations · customer_deployments"],
-    ["BASE", "south_plainfield, nj"],
-  ],
-  callouts: ["M.S. & B.S. CS — STEVENS", "AWS / CLAUDE / SYSTEM DESIGN"],
+    "I implement software inside customers' systems, integrating it with the tools and workflows they already run, and making it work in production.",
   stamp: "FDE @ Physna",
   // Before/after numbers for a future "problem ↔ shipped" hero view. Not shown on the site yet.
   stats: [
